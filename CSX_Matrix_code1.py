@@ -1,0 +1,215 @@
+"""
+Computer Science X - Assignment 3: Matrices
+
+
+Your job: fill in every method marked TODO.
+
+Notes:
+  * Row numbers are 1-based, matching the assignment wording
+    (e.g. trixie.switchRows(3, 5) exchanges rows three and five).
+  * Every operation should return a NEW Matrix and leave the original
+    matrix unchanged. Use copy() to help with this.
+  * Test your work by running:  python matrix_test.py
+"""
+
+
+class Matrix:
+
+    # ------------------------------------------------------------------
+    # Constructor
+    # ------------------------------------------------------------------
+    def __init__(self, rows, cols=None):
+        """
+        Two ways to build a Matrix:
+
+            Matrix([[1, 2], [3, 4]])   # from a list of rows
+            Matrix(3, 4)               # a 3 x 4 matrix of zeros
+        """
+        if cols is None:
+            self.data = rows
+            self.rows = len(rows)
+            self.cols = len(rows[0])
+        else:
+            self.rows = rows
+            self.cols = cols
+            self.data = [[0] * cols for _ in range(rows)]
+
+    # ------------------------------------------------------------------
+    # Provided helpers (already done for you)
+    # ------------------------------------------------------------------
+    def copy(self):
+        """Returns a new Matrix with the same entries as this one."""
+        return Matrix([row[:] for row in self.data])
+
+    @staticmethod
+    def identity(n):
+        """Returns the n x n identity matrix."""
+        result = Matrix(n, n)
+        for i in range(n):
+            result.data[i][i] = 1
+        return result
+
+    def __eq__(self, other):
+        """Lets you compare matrices with ==. Allows tiny round-off differences."""
+        if self.rows != other.rows or self.cols != other.cols:
+            return False
+        return all(
+            abs(self.data[i][j] - other.data[i][j]) < 1e-9
+            for i in range(self.rows)
+            for j in range(self.cols)
+        )
+
+    # ------------------------------------------------------------------
+    # 1) print
+    # ------------------------------------------------------------------
+    def print(self):
+        """Prints the matrix to the screen, one row per line."""
+        #columns = len(self)
+        #rows = len(self[0])
+        #printing = ""
+        #for i in range(rows):
+            #print(i)
+        for i in range(self.rows):
+            print(self.data[i])
+        # TODO
+        #print("hi")
+
+    # ------------------------------------------------------------------
+    # 2) plus
+    # ------------------------------------------------------------------
+    '''def getrows(self):
+        return self.rows
+    
+    def getcols(self):
+        return self.cols'''
+    
+    def plus(self, m2):
+        """Returns the sum of this matrix and m2."""
+        #alrows = m2.getrows()
+        #alcols = m2.getcols() 
+        if (self.rows != m2.rows) or (self.cols != m2.cols):
+            print("matrixes cannot add")
+            return None
+        else:
+            print("yay")
+            plusmat = []
+            for i in range(self.rows):
+                plusrows = []
+                for n in range(self.cols):
+                    plusrows.append(self.data[i][n]+m2.data[i][n])
+                plusmat.append(plusrows)
+                #plusmat.append(plusrows)
+            plusmat = Matrix(plusmat)
+            return plusmat
+        # TODO
+        pass
+
+    # ------------------------------------------------------------------
+    # 3) times
+    # ------------------------------------------------------------------
+    def times(self, m2):
+        matimes = []
+        """Returns the product of this matrix times alice."""
+        if self.cols != m2.rows:
+            print("matrixes cannot multiply")
+            return None
+        else:
+            multirows = []
+            for i in range(self.rows):
+                multirows=[]
+                #multi = 0
+                add = 0
+                for n in range(m2.cols):
+                    multi = 0
+                    for e in range(m2.rows):
+                        add = self.data[i][e]*m2.data[e][n]
+                        multi = add +multi
+                    multirows.append(multi)
+                matimes.append(multirows)
+        #print(matimes)
+        return (Matrix(matimes))
+
+
+        # TODO
+        pass
+
+    # ------------------------------------------------------------------
+    # 4) scalarTimesRow
+    # ------------------------------------------------------------------
+    def scalarTimesRow(self, scalar, rownumber):
+        """Returns a matrix with row `rownumber` multiplied by `scalar`."""
+        if rownumber > (self.rows):
+            print("the row does not exist")
+            return None
+        else:
+            sacmat = []
+            for i in range(self.rows):
+                check = []
+                for n in range(self.cols):
+                    add = 0
+                    #check = []
+                    if (i) == scalar:
+                        add = self.data[i][n]*scalar
+                        check.append(add)
+                    else:
+                        add = self.data[i][n]
+                        check.append(add)
+                sacmat.append(check)
+            #print(sacmat)
+            return (Matrix(sacmat))
+        # TODO
+        pass
+
+    # ------------------------------------------------------------------
+    # 5) switchRows
+    # ------------------------------------------------------------------
+    def switchRows(self, firstrow, secondrow):
+        """Returns a matrix with rows `firstrow` and `secondrow` exchanged."""
+        # TODO
+        pass
+
+    # ------------------------------------------------------------------
+    # 6) linearCombRows
+    # ------------------------------------------------------------------
+    def linearCombRows(self, scalar, firstrow, secondrow):
+        """Returns a matrix where scalar times row `firstrow` is added to row `secondrow`."""
+        # TODO
+        pass
+
+    # ------------------------------------------------------------------
+    # 7) rowreduce
+    # ------------------------------------------------------------------
+    def rowreduce(self):
+        """
+        Returns the reduced row echelon form of the matrix and prints it.
+        Must work for matrices of any size.
+        Hint: build it from switchRows, scalarTimesRow, and linearCombRows.
+        """
+        # TODO
+        pass
+
+    # ------------------------------------------------------------------
+    # 8) invert
+    # ------------------------------------------------------------------
+    def invert(self):
+        """
+        Returns the inverse of a square, invertible matrix and prints it.
+        Hint: row reduce the matrix placed side by side with the identity matrix.
+        """
+        # TODO
+        pass
+
+
+# ----------------------------------------------------------------------
+# Try out your methods here
+# ----------------------------------------------------------------------
+if __name__ == "__main__":
+    m1 = Matrix([[2, 1, -1], [-3, -1, 2], [-2, 1, 2]])
+    m2 = Matrix([[1, 0, 0], [0, 1, 0], [0, 0, 1]])
+    #m1.print()
+
+    #(m1.plus(m2)).print()
+
+    #(m1.times(m2)).print()
+    (m1.scalarTimesRow(2,3)).print()
+    
