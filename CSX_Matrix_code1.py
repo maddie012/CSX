@@ -64,11 +64,6 @@ class Matrix:
     # ------------------------------------------------------------------
     def print(self):
         """Prints the matrix to the screen, one row per line."""
-        #columns = len(self)
-        #rows = len(self[0])
-        #printing = ""
-        #for i in range(rows):
-            #print(i)
         for i in range(self.rows):
             print(self.data[i])
         # TODO
@@ -77,16 +72,9 @@ class Matrix:
     # ------------------------------------------------------------------
     # 2) plus
     # ------------------------------------------------------------------
-    '''def getrows(self):
-        return self.rows
     
-    def getcols(self):
-        return self.cols'''
-    
-    def plus(self, m2):
+    def plus(self, m2): #i did this before i knew about temp
         """Returns the sum of this matrix and m2."""
-        #alrows = m2.getrows()
-        #alcols = m2.getcols() 
         if (self.rows != m2.rows) or (self.cols != m2.cols):
             print("matrixes cannot add")
             return None
@@ -98,7 +86,6 @@ class Matrix:
                 for n in range(self.cols):
                     plusrows.append(self.data[i][n]+m2.data[i][n])
                 plusmat.append(plusrows)
-                #plusmat.append(plusrows)
             plusmat = Matrix(plusmat)
             return plusmat
         # TODO
@@ -107,7 +94,7 @@ class Matrix:
     # ------------------------------------------------------------------
     # 3) times
     # ------------------------------------------------------------------
-    def times(self, m2):
+    def times(self, m2): #i did this before i know abt temp
         matimes = []
         """Returns the product of this matrix times alice."""
         if self.cols != m2.rows:
@@ -117,7 +104,6 @@ class Matrix:
             multirows = []
             for i in range(self.rows):
                 multirows=[]
-                #multi = 0
                 add = 0
                 for n in range(m2.cols):
                     multi = 0
@@ -126,7 +112,6 @@ class Matrix:
                         multi = add +multi
                     multirows.append(multi)
                 matimes.append(multirows)
-        #print(matimes)
         return (Matrix(matimes))
 
 
@@ -136,7 +121,7 @@ class Matrix:
     # ------------------------------------------------------------------
     # 4) scalarTimesRow
     # ------------------------------------------------------------------
-    def scalarTimesRow(self, scalar, rownumber):
+    def scalarTimesRow(self, scalar, rownumber): #i did this befoe i knew about temp
         """Returns a matrix with row `rownumber` multiplied by `scalar`."""
         if rownumber > (self.rows):
             print("the row does not exist")
@@ -147,15 +132,13 @@ class Matrix:
                 check = []
                 for n in range(self.cols):
                     add = 0
-                    #check = []
-                    if (i) == scalar:
+                    if (i) == (rownumber-1):
                         add = self.data[i][n]*scalar
                         check.append(add)
                     else:
                         add = self.data[i][n]
                         check.append(add)
                 sacmat.append(check)
-            #print(sacmat)
             return (Matrix(sacmat))
         # TODO
         pass
@@ -163,7 +146,7 @@ class Matrix:
     # ------------------------------------------------------------------
     # 5) switchRows
     # ------------------------------------------------------------------
-    def switchRows(self, firstrow, secondrow):
+    def switchRows(self, firstrow, secondrow): #i did this before i knew about temp
         """Returns a matrix with rows `firstrow` and `secondrow` exchanged."""
         if (firstrow > self.rows) or (secondrow > self.rows):
             print("the rows are not in the matrix")
@@ -193,6 +176,19 @@ class Matrix:
     # ------------------------------------------------------------------
     def linearCombRows(self, scalar, firstrow, secondrow):
         """Returns a matrix where scalar times row `firstrow` is added to row `secondrow`."""
+        scalmat = self.scalarTimesRow(scalar, firstrow)
+        linmat = []
+        for i in range(self.rows):
+            rows = []
+            for n in range(self.cols):
+                add =0
+                if i == (secondrow-1):
+                    add = self.data[i][n]+scalmat.data[firstrow-1][n]
+                else:
+                    add = self.data[i][n]
+                rows.append(add)
+            linmat.append(rows)
+        return Matrix(linmat)
         # TODO
         pass
 
@@ -233,5 +229,6 @@ if __name__ == "__main__":
 
     #(m1.times(m2)).print()
     #(m1.scalarTimesRow(2,3)).print()
-    (m1.switchRows(2,3)).print()
+    #(m1.switchRows(2,3)).print()
+    #(m1.linearCombRows(2,1,3)).print()
     
