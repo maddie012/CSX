@@ -165,6 +165,26 @@ class Matrix:
     # ------------------------------------------------------------------
     def switchRows(self, firstrow, secondrow):
         """Returns a matrix with rows `firstrow` and `secondrow` exchanged."""
+        if (firstrow > self.rows) or (secondrow > self.rows):
+            print("the rows are not in the matrix")
+            return None
+        elif firstrow == secondrow:
+            return Matrix(self)
+        else:
+            switmat = []
+            for i in range(self.rows):
+                entrow = []
+                for n in range(self.cols):
+                    add = 0
+                    if i == (firstrow-1):
+                        add = self.data[secondrow-1][n]
+                    elif i == (secondrow-1):
+                        add = self.data[firstrow-1][n]
+                    else:
+                        add = self.data[i][n]
+                    entrow.append(add)
+                switmat.append(entrow)
+            return Matrix(switmat)
         # TODO
         pass
 
@@ -206,10 +226,12 @@ class Matrix:
 if __name__ == "__main__":
     m1 = Matrix([[2, 1, -1], [-3, -1, 2], [-2, 1, 2]])
     m2 = Matrix([[1, 0, 0], [0, 1, 0], [0, 0, 1]])
-    #m1.print()
+    m1.print()
+    print("")
 
     #(m1.plus(m2)).print()
 
     #(m1.times(m2)).print()
-    (m1.scalarTimesRow(2,3)).print()
+    #(m1.scalarTimesRow(2,3)).print()
+    (m1.switchRows(2,3)).print()
     
