@@ -79,7 +79,6 @@ class Matrix:
             print("matrixes cannot add")
             return None
         else:
-            print("yay")
             plusmat = []
             for i in range(self.rows):
                 plusrows = []
@@ -201,6 +200,47 @@ class Matrix:
         Must work for matrices of any size.
         Hint: build it from switchRows, scalarTimesRow, and linearCombRows.
         """
+        rdmat = self.copy()
+        col = 0
+        for i in range(rdmat.rows):
+            if (i+1) == rdmat.rows:
+                return rdmat
+            #while True:
+            if (rdmat.data[i][col]==0) and ((i+2)<= rdmat.rows):
+                rdmat.switchRows(i+1,i+2)
+            #if rdmat.data[i][col]!=0:
+                    #break
+            for n in range(rdmat.rows):
+                if n>i:
+                    if rdmat.data[i][col] == 1:
+                        if rdmat.data[n][col]!=0:
+                            if rdmat.data[n][col] == -1:
+                                rdmat = rdmat.linearCombRows(1, (i+1), (n+1))
+                            elif rdmat.data[n][col]!= 0:
+                                if rdmat.data[n][col] > 0 :
+                                    w = (-1*rdmat.data[n][col])/(rdmat.data[i][col])#(-1)/(rdmat.data[n][col])
+                                elif rdmat.data[n][col] < 0 :
+                                    w = (-1*rdmat.data[n][col])/(rdmat.data[i][col])#(1)/(rdmat.data[n][col])
+                                #rdmat = rdmat.scalarTimesRow(w,(n+1))
+                                rdmat = rdmat.linearCombRows(w,(i+1),(n+1))
+                    else:
+                        if rdmat.data[n][col]!=0:
+                            if rdmat.data[i][col]>0:
+                                p = (1)/(rdmat.data[i][col])
+                            elif rdmat.data[i][col]<0:
+                                p = (-1)/(rdmat.data[i][col])
+                            rdmat = rdmat.scalarTimesRow(p, (i+1))
+                            if rdmat.data[n][col] == -1:
+                                rdmat = rdmat.linearCombRows(1, (i+1), (n+1))
+                            elif rdmat.data[n][col] != 0:
+                                if rdmat.data[n][col] > 0 :
+                                    w = (-1*rdmat.data[n][col])/(rdmat.data[i][col])#(-1)/(rdmat.data[n][col])
+                                elif rdmat.data[n][col] < 0 :
+                                    w = (-1*rdmat.data[n][col])/(rdmat.data[i][col])#(1)/(rdmat.data[n][col])
+                                #rdmat = rdmat.scalarTimesRow(w,(n+1))
+                                rdmat = rdmat.linearCombRows(w,(i+1),(n+1))
+            col = col+1
+        return rdmat
         # TODO
         pass
 
@@ -225,10 +265,19 @@ if __name__ == "__main__":
     m1.print()
     print("")
 
+    #m2.print()
+    print("")
+
     #(m1.plus(m2)).print()
+    print("")
 
     #(m1.times(m2)).print()
-    #(m1.scalarTimesRow(2,3)).print()
+    print("")
+    (m1.scalarTimesRow(2,3)).print()
+    print("")
     #(m1.switchRows(2,3)).print()
-    #(m1.linearCombRows(2,1,3)).print()
+    print("")
+    #(m1.linearCombRows(2,1,2)).print()
+    print("")
+    (m1.rowreduce()).print()
     
