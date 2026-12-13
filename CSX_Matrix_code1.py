@@ -203,43 +203,48 @@ class Matrix:
         rdmat = self.copy()
         col = 0
         for i in range(rdmat.rows):
-            if (i+1) == rdmat.rows:
-                return rdmat
-            #while True:
-            if (rdmat.data[i][col]==0) and ((i+2)<= rdmat.rows):
-                rdmat.switchRows(i+1,i+2)
-            #if rdmat.data[i][col]!=0:
-                    #break
+            #if (i+1) == rdmat.rows:
+                #if rdmat.data[i][col] != 1:
+                    #m = 1/rdmat.data[i][col]
+                    #rdmat = rdmat.scalarTimesRow(m, i+1)
+                #return rdmat
+            if (rdmat.data[i][col]==0):# and ((i+2)<= rdmat.rows):
+                for l in range(i+1,rdmat.rows):
+                    if rdmat.data[l][col]!=0:
+                        rdmat = rdmat.switchRows(i+1,l+1)
+                        break
+            if rdmat.data[i][col]!=1:
+                p = 1/rdmat.data[i][col]
+                rdmat = rdmat.scalarTimesRow(p, (i+1))      #I got rid of the repitition by changing the i row to one before doing anything to the other rows
             for n in range(rdmat.rows):
-                if n>i:
-                    if rdmat.data[i][col] == 1:
+                if n!=i:
+                    if rdmat.data[n][col]!=0:
+                        if rdmat.data[n][col]==-1:
+                            rdmat = rdmat.linearCombRows(1, (i+1), (n+1))
+                        else:
+                             w = (-1*rdmat.data[n][col])/(rdmat.data[i][col])
+                             rdmat = rdmat.linearCombRows(w,(i+1),(n+1))
+
+                    '''if rdmat.data[i][col] == 1:
                         if rdmat.data[n][col]!=0:
-                            if rdmat.data[n][col] == -1:
+                            if rdmat.data[n][col] == -1:                                  
                                 rdmat = rdmat.linearCombRows(1, (i+1), (n+1))
                             elif rdmat.data[n][col]!= 0:
-                                if rdmat.data[n][col] > 0 :
-                                    w = (-1*rdmat.data[n][col])/(rdmat.data[i][col])#(-1)/(rdmat.data[n][col])
-                                elif rdmat.data[n][col] < 0 :
-                                    w = (-1*rdmat.data[n][col])/(rdmat.data[i][col])#(1)/(rdmat.data[n][col])
-                                #rdmat = rdmat.scalarTimesRow(w,(n+1))
+                                w = (-1*rdmat.data[n][col])/(rdmat.data[i][col])
                                 rdmat = rdmat.linearCombRows(w,(i+1),(n+1))
                     else:
                         if rdmat.data[n][col]!=0:
-                            if rdmat.data[i][col]>0:
-                                p = (1)/(rdmat.data[i][col])
-                            elif rdmat.data[i][col]<0:
-                                p = (-1)/(rdmat.data[i][col])
+                            p = 1/rdmat.data[i][col]
                             rdmat = rdmat.scalarTimesRow(p, (i+1))
                             if rdmat.data[n][col] == -1:
                                 rdmat = rdmat.linearCombRows(1, (i+1), (n+1))
                             elif rdmat.data[n][col] != 0:
-                                if rdmat.data[n][col] > 0 :
-                                    w = (-1*rdmat.data[n][col])/(rdmat.data[i][col])#(-1)/(rdmat.data[n][col])
-                                elif rdmat.data[n][col] < 0 :
-                                    w = (-1*rdmat.data[n][col])/(rdmat.data[i][col])#(1)/(rdmat.data[n][col])
-                                #rdmat = rdmat.scalarTimesRow(w,(n+1))
-                                rdmat = rdmat.linearCombRows(w,(i+1),(n+1))
+                                w = (-1*rdmat.data[n][col])/(rdmat.data[i][col])
+                                rdmat = rdmat.linearCombRows(w,(i+1),(n+1))'''
             col = col+1
+        for a in range(rdmat.rows):
+            for b in range(rdmat.cols):
+                rdmat.data[a][b]+=0.0
         return rdmat
         # TODO
         pass
@@ -252,6 +257,32 @@ class Matrix:
         Returns the inverse of a square, invertible matrix and prints it.
         Hint: row reduce the matrix placed side by side with the identity matrix.
         """
+        #asuming that the input is a square, invertable matrix
+        #m0 = []
+        #m1 = self.rowreduce()
+        m1 = self.copy()
+        con1 = self.cols
+        m2 = self.copy()
+        for i in range(m2.rows):
+            for n in range(m2.cols):
+                if i == n:
+                    m2.data[i][n]= 1
+                elif i!=n:
+                    m2.data[i][n]=0
+        for r in range(m1.rows):
+            for c in range(m2.cols):
+                m1.data[r].append(m2.data[r][c])
+        m1.cols+=m2.cols
+        #return m1
+        m0 = m1.rowreduce()
+        #return m0
+        for w in range(m0.rows):
+            for g in range(con1):
+            #con1 = con1-1
+                del (m0.data[w])[0]
+        m0.cols =con1
+        return m0
+
         # TODO
         pass
 
@@ -262,6 +293,7 @@ class Matrix:
 if __name__ == "__main__":
     m1 = Matrix([[2, 1, -1], [-3, -1, 2], [-2, 1, 2]])
     m2 = Matrix([[1, 0, 0], [0, 1, 0], [0, 0, 1]])
+    m3 = Matrix([[3,5,1,2],[4,2,8,5],[3,6,1,9]])
     m1.print()
     print("")
 
@@ -280,4 +312,7 @@ if __name__ == "__main__":
     #(m1.linearCombRows(2,1,2)).print()
     print("")
     (m1.rowreduce()).print()
+    print("")
+    #(m3.rowreduce()).print()
+    (m1.invert()).print()
     
