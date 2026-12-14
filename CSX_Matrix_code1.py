@@ -76,8 +76,8 @@ class Matrix:
     def plus(self, m2): #i did this before i knew about temp
         """Returns the sum of this matrix and m2."""
         if (self.rows != m2.rows) or (self.cols != m2.cols):
-            print("matrixes cannot add")
-            return None
+            print("matrixes cannot add: returning self")
+            return self
         else:
             plusmat = []
             for i in range(self.rows):
@@ -97,8 +97,8 @@ class Matrix:
         matimes = []
         """Returns the product of this matrix times alice."""
         if self.cols != m2.rows:
-            print("matrixes cannot multiply")
-            return None
+            print("matrixes cannot multiply: returning self")
+            return self
         else:
             multirows = []
             for i in range(self.rows):
@@ -123,8 +123,8 @@ class Matrix:
     def scalarTimesRow(self, scalar, rownumber): #i did this befoe i knew about temp
         """Returns a matrix with row `rownumber` multiplied by `scalar`."""
         if rownumber > (self.rows):
-            print("the row does not exist")
-            return None
+            print("the row does not exist: returning self")
+            return self
         else:
             sacmat = []
             for i in range(self.rows):
@@ -148,8 +148,8 @@ class Matrix:
     def switchRows(self, firstrow, secondrow): #i did this before i knew about temp
         """Returns a matrix with rows `firstrow` and `secondrow` exchanged."""
         if (firstrow > self.rows) or (secondrow > self.rows):
-            print("the rows are not in the matrix")
-            return None
+            print("the rows are not in the matrix: returning self")
+            return self
         elif firstrow == secondrow:
             return Matrix(self)
         else:
@@ -213,7 +213,7 @@ class Matrix:
                     if rdmat.data[l][col]!=0:
                         rdmat = rdmat.switchRows(i+1,l+1)
                         break
-            if rdmat.data[i][col]!=1:
+            if rdmat.data[i][col]!=1 and rdmat.data[i][col]!=0:
                 p = 1/rdmat.data[i][col]
                 rdmat = rdmat.scalarTimesRow(p, (i+1))      #I got rid of the repitition by changing the i row to one before doing anything to the other rows
             for n in range(rdmat.rows):
@@ -222,8 +222,9 @@ class Matrix:
                         if rdmat.data[n][col]==-1:
                             rdmat = rdmat.linearCombRows(1, (i+1), (n+1))
                         else:
-                             w = (-1*rdmat.data[n][col])/(rdmat.data[i][col])
-                             rdmat = rdmat.linearCombRows(w,(i+1),(n+1))
+                             if rdmat.data[i][col]!=0:
+                                w = (-1*rdmat.data[n][col])/(rdmat.data[i][col])
+                                rdmat = rdmat.linearCombRows(w,(i+1),(n+1))
 
                     '''if rdmat.data[i][col] == 1:
                         if rdmat.data[n][col]!=0:
@@ -259,8 +260,8 @@ class Matrix:
         """
         #asuming that the input is a square, invertable matrix
         if self.rows != self.cols:
-            print("Wong input")
-            return None
+            print("Wong input not square; returning self")
+            return self
         m1 = self.copy()
         con1 = self.cols
         m2 = self.copy()
@@ -273,8 +274,8 @@ class Matrix:
         for b in range(m1.rows):
             for q in range(m2.rows):
                 if self.rowreduce().data[b][q] != m2.data[b][q]:
-                    print("wrong input")
-                    return None
+                    print("wrong input RREF is not identity, returning self")
+                    return self
         for r in range(m1.rows):
             for c in range(m2.cols):
                 m1.data[r].append(m2.data[r][c])
@@ -300,6 +301,7 @@ if __name__ == "__main__":
     m1 = Matrix([[2, 1, -1], [-3, -1, 2], [-2, 1, 2]])
     m2 = Matrix([[1, 0, 0], [0, 1, 0], [0, 0, 1]])
     m3 = Matrix([[3,5,1,2],[4,2,8,5],[3,6,1,9]])
+    m4 = Matrix([[1,1],[2,2]])
     m1.print()
     print("")
 
@@ -321,3 +323,7 @@ if __name__ == "__main__":
     print("")
     #(m3.rowreduce()).print()
     (m1.invert()).print()
+    #print("")
+    #(m3.invert()).print()
+    print("")
+    (m4.invert()).print()
