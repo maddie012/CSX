@@ -242,7 +242,7 @@ class Matrix:
                                 w = (-1*rdmat.data[n][col])/(rdmat.data[i][col])
                                 rdmat = rdmat.linearCombRows(w,(i+1),(n+1))'''
             col = col+1
-        for a in range(rdmat.rows):
+        for a in range(rdmat.rows):         #I dont want the -0.0 
             for b in range(rdmat.cols):
                 rdmat.data[a][b]+=0.0
         return rdmat
@@ -258,8 +258,9 @@ class Matrix:
         Hint: row reduce the matrix placed side by side with the identity matrix.
         """
         #asuming that the input is a square, invertable matrix
-        #m0 = []
-        #m1 = self.rowreduce()
+        if self.rows != self.cols:
+            print("Wong input")
+            return None
         m1 = self.copy()
         con1 = self.cols
         m2 = self.copy()
@@ -269,6 +270,11 @@ class Matrix:
                     m2.data[i][n]= 1
                 elif i!=n:
                     m2.data[i][n]=0
+        for b in range(m1.rows):
+            for q in range(m2.rows):
+                if self.rowreduce().data[b][q] != m2.data[b][q]:
+                    print("wrong input")
+                    return None
         for r in range(m1.rows):
             for c in range(m2.cols):
                 m1.data[r].append(m2.data[r][c])
@@ -315,4 +321,3 @@ if __name__ == "__main__":
     print("")
     #(m3.rowreduce()).print()
     (m1.invert()).print()
-    
